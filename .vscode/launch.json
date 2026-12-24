@@ -8,26 +8,26 @@
             "request": "launch",
             "program": "${file}",
             "console": "integratedTerminal",
-            "cwd": "${fileDirname}",
-            "args": "${command:pickArgs}",
+            "cwd": "${workspaceFolder}",
+            "args": ["${command:pickArgs}"],
             "justMyCode": true
         },
         {
-            "name": "Debug: Main Project",
+            "name": "Debug: Project Entry Point",
             "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceFolder}/src/main.py",
+            "program": "${workspaceFolder}/${input:projectEntryPoint}",
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}",
-            "args": "${command:pickArgs}",
+            "args": ["${command:pickArgs}"],
             "justMyCode": true,
             "subProcess": true
         },
         {
-            "name": "Debug: Python Module",
+            "name": "Debug: Project Module",
             "type": "debugpy",
             "request": "launch",
-            "module": "src.main",
+            "module": "${input:projectModule}",
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}",
             "justMyCode": true,
@@ -52,6 +52,20 @@
                 "port": 5678
             },
             "justMyCode": false
+        }
+    ],
+    "inputs": [
+        {
+            "id": "projectEntryPoint",
+            "type": "promptString",
+            "description": "Python entry point relative to the workspace (for example: py_hidenp.py or src/main.py)",
+            "default": "py_hidenp.py"
+        },
+        {
+            "id": "projectModule",
+            "type": "promptString",
+            "description": "Python module to launch (for example: package.__main__)",
+            "default": "package.__main__"
         }
     ]
 }

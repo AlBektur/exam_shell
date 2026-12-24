@@ -1,13 +1,15 @@
 def hidenp(small: str, big: str) -> bool:
 
     i = 0
+    index = 0
 
-    while i < len(small):
-        pass
+    
+    for i in big:
+        if index < len(small) and i == small[index]:
+            index += 1
 
-
-    return True
+    return index == (len(small))
 
 
 if __name__ == "__main__":
-    print(hidenp("aec", "abcde"))
+    print(hidenp("abc", "a1b2c3"))
